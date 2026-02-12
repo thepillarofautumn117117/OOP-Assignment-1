@@ -12,6 +12,7 @@ class Stopwatch implements ActionListener{
     JFrame frame  = new JFrame();
     JButton start = new JButton("Start");
     JButton reset = new JButton("Reset");
+    JButton exit = new JButton(("Exit"));
     JLabel display = new JLabel();
     int elapsedTime = 0;
     int seconds = 0;
@@ -35,10 +36,10 @@ class Stopwatch implements ActionListener{
         }
     });
     Stopwatch(){frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(420,420);
+        frame.setSize(520,420);
         frame.setLayout(null);
         display.setText(hours_string + " : "  + minutes_string + " : " + seconds_string);
-        display.setBounds(50,100,300,100);
+        display.setBounds(100,100,300,100);
         display.setFont(new Font("Verdana",Font.PLAIN,35));
         display.setBorder(BorderFactory.createBevelBorder(1));
         display.setOpaque(true);
@@ -51,14 +52,23 @@ class Stopwatch implements ActionListener{
         reset.setFont(new Font("Ink Free",Font.PLAIN,20));
         reset.setFocusable(false);
         reset.addActionListener(this);
+        exit.setBounds(300,200,100,50);
+        exit.setFont(new Font("Ink Free",Font.PLAIN,20));
+        exit.setFocusable(false);
+        exit.addActionListener(this);
+        exit.setBackground(Color.red);
         frame.add(start);
         frame.add(reset);
+        frame.add(exit);
         frame.add(display);
         frame.setVisible(true);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == exit){
+            System.exit(0);
+        }
         if(e.getSource() == start){
             if(!started){
                 started = true;
@@ -78,6 +88,7 @@ class Stopwatch implements ActionListener{
             reset();
 
         }
+
 
     }
     void start(){
